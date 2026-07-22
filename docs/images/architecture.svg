@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 920" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="shadow">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="920" fill="#ffffff"/>
+  <!-- Title -->
+  <text x="600" y="35" text-anchor="middle" font-size="20" font-weight="bold" fill="#333">Banc of California Intelligence Agent Architecture</text>
+  <text x="600" y="57" text-anchor="middle" font-size="13" fill="#666">Snowflake Intelligence + FIBO Ontology + Cortex AI</text>
+  <!-- Users Box -->
+  <rect x="400" y="75" width="400" height="50" rx="8" fill="#29b5e8" filter="url(#shadow)"/>
+  <text x="600" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">Users</text>
+  <text x="600" y="116" text-anchor="middle" font-size="11" fill="#fff">Bankers | Analysts | Compliance Officers</text>
+  <!-- Arrow Users to Agent -->
+  <line x1="600" y1="125" x2="600" y2="148" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <defs><marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#333"/></marker></defs>
+  <!-- Agent Box -->
+  <rect x="300" y="150" width="600" height="55" rx="8" fill="#e8530e" filter="url(#shadow)"/>
+  <text x="600" y="173" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">BANC_OF_CAL_AGENT</text>
+  <text x="600" y="192" text-anchor="middle" font-size="11" fill="#fff">Snowflake Intelligence Agent | Orchestrator | Natural Language Interface</text>
+  <!-- Dashed lines from Agent to Tool Groups -->
+  <line x1="200" y1="205" x2="200" y2="260" stroke="#7b61ff" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrowPurple)"/>
+  <line x1="460" y1="205" x2="460" y2="260" stroke="#29b5e8" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrowBlue)"/>
+  <line x1="740" y1="205" x2="740" y2="260" stroke="#00a843" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrowGreen)"/>
+  <line x1="1010" y1="205" x2="1010" y2="260" stroke="#e8530e" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrowOrange)"/>
+  <defs>
+    <marker id="arrowPurple" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#7b61ff"/></marker>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#29b5e8"/></marker>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#00a843"/></marker>
+    <marker id="arrowOrange" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e8530e"/></marker>
+  </defs>
+  <!-- Tool Group 1: FIBO Ontology Engine -->
+  <rect x="60" y="265" width="280" height="190" rx="8" fill="#f8f5ff" stroke="#7b61ff" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="60" y="265" width="280" height="30" rx="8" fill="#7b61ff"/>
+  <rect x="60" y="280" width="280" height="15" fill="#7b61ff"/>
+  <text x="200" y="285" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">FIBO Ontology Engine</text>
+  <text x="80" y="315" font-size="11" fill="#444">FIBO_CLASSES</text>
+  <text x="80" y="335" font-size="11" fill="#444">FIBO_PROPERTIES</text>
+  <text x="80" y="355" font-size="11" fill="#444">FIBO_RELATIONSHIPS</text>
+  <text x="80" y="375" font-size="11" fill="#444">FIBO_REGULATORY_MAPPINGS</text>
+  <text x="80" y="395" font-size="11" fill="#444">FIBO_CONCEPT_MAPPINGS</text>
+  <text x="80" y="420" font-size="10" fill="#7b61ff">5 Ontology Tables | 2,500+ Concepts</text>
+  <text x="80" y="440" font-size="10" fill="#7b61ff">Financial Industry Business Ontology</text>
+  <!-- Tool Group 2: Cortex Analyst -->
+  <rect x="360" y="265" width="260" height="190" rx="8" fill="#f0f9ff" stroke="#29b5e8" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="360" y="265" width="260" height="30" rx="8" fill="#29b5e8"/>
+  <rect x="360" y="280" width="260" height="15" fill="#29b5e8"/>
+  <text x="490" y="285" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">Cortex Analyst</text>
+  <text x="380" y="315" font-size="11" fill="#444">BANC_OF_CAL_SEMANTIC_VIEW</text>
+  <text x="380" y="340" font-size="11" fill="#444">9 Tables</text>
+  <text x="380" y="360" font-size="11" fill="#444">7 Facts</text>
+  <text x="380" y="380" font-size="11" fill="#444">50+ Dimensions</text>
+  <text x="380" y="400" font-size="11" fill="#444">30+ Metrics</text>
+  <text x="380" y="430" font-size="10" fill="#29b5e8">Natural Language to SQL</text>
+  <text x="380" y="445" font-size="10" fill="#29b5e8">Structured Data Analytics</text>
+  <!-- Tool Group 3: Cortex Search -->
+  <rect x="640" y="265" width="240" height="190" rx="8" fill="#f0fff5" stroke="#00a843" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="640" y="265" width="240" height="30" rx="8" fill="#00a843"/>
+  <rect x="640" y="280" width="240" height="15" fill="#00a843"/>
+  <text x="760" y="285" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">Cortex Search</text>
+  <text x="660" y="315" font-size="11" fill="#444">Regulatory Search Service</text>
+  <text x="660" y="340" font-size="11" fill="#444">Compliance Search Service</text>
+  <text x="660" y="365" font-size="11" fill="#444">Support Search Service</text>
+  <text x="660" y="390" font-size="11" fill="#444">Ontology Search Service</text>
+  <text x="660" y="425" font-size="10" fill="#00a843">RAG-based Document Retrieval</text>
+  <text x="660" y="440" font-size="10" fill="#00a843">Semantic Search + Ranking</text>
+  <!-- Tool Group 4: Custom Tools -->
+  <rect x="900" y="265" width="240" height="190" rx="8" fill="#fff8f5" stroke="#e8530e" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="900" y="265" width="240" height="30" rx="8" fill="#e8530e"/>
+  <rect x="900" y="280" width="240" height="15" fill="#e8530e"/>
+  <text x="1020" y="285" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">Custom Tools (UDFs)</text>
+  <text x="920" y="315" font-size="11" fill="#444">get_customer_risk_profile</text>
+  <text x="920" y="335" font-size="11" fill="#444">get_account_summary</text>
+  <text x="920" y="355" font-size="11" fill="#444">get_compliance_summary</text>
+  <text x="920" y="375" font-size="11" fill="#444">navigate_fibo_hierarchy</text>
+  <text x="920" y="395" font-size="11" fill="#444">get_regulatory_impact</text>
+  <text x="920" y="415" font-size="11" fill="#444">get_loan_portfolio_analysis</text>
+  <text x="920" y="440" font-size="10" fill="#e8530e">Python UDFs | Snowpark</text>
+  <!-- Arrow down to Data Layer -->
+  <line x1="600" y1="460" x2="600" y2="500" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <!-- Data Layer -->
+  <rect x="60" y="505" width="1080" height="30" rx="5" fill="#f5f5f5" stroke="#ccc"/>
+  <text x="600" y="525" text-anchor="middle" font-size="12" font-weight="bold" fill="#555">Data Layer</text>
+  <!-- RAW Schema -->
+  <rect x="60" y="550" width="340" height="150" rx="8" fill="#fff" stroke="#29b5e8" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="60" y="550" width="340" height="28" rx="8" fill="#29b5e8"/>
+  <rect x="60" y="564" width="340" height="14" fill="#29b5e8"/>
+  <text x="230" y="569" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">RAW Schema - 10 Tables</text>
+  <text x="80" y="600" font-size="10" fill="#444">CUSTOMERS | ACCOUNTS | TRANSACTIONS</text>
+  <text x="80" y="618" font-size="10" fill="#444">LOANS | LOAN_PAYMENTS | EMPLOYEES</text>
+  <text x="80" y="636" font-size="10" fill="#444">BRANCHES | COMPLIANCE_EVENTS</text>
+  <text x="80" y="654" font-size="10" fill="#444">REGULATORY_FILINGS | SUPPORT_TICKETS</text>
+  <text x="80" y="680" font-size="10" fill="#29b5e8">Source of Truth | Transactional Data</text>
+  <!-- ANALYTICS Views -->
+  <rect x="430" y="550" width="320" height="150" rx="8" fill="#fff" stroke="#00a843" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="430" y="550" width="320" height="28" rx="8" fill="#00a843"/>
+  <rect x="430" y="564" width="320" height="14" fill="#00a843"/>
+  <text x="590" y="569" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">ANALYTICS Schema - 7 Views</text>
+  <text x="450" y="600" font-size="10" fill="#444">CUSTOMER_360_VIEW</text>
+  <text x="450" y="618" font-size="10" fill="#444">LOAN_PERFORMANCE_VIEW</text>
+  <text x="450" y="636" font-size="10" fill="#444">BRANCH_PERFORMANCE_VIEW</text>
+  <text x="450" y="654" font-size="10" fill="#444">TRANSACTION_ANALYTICS_VIEW</text>
+  <text x="450" y="672" font-size="10" fill="#444">COMPLIANCE_DASHBOARD_VIEW ...</text>
+  <text x="450" y="690" font-size="10" fill="#00a843">Aggregated | Enriched | Analytics-Ready</text>
+  <!-- ML Models -->
+  <rect x="780" y="550" width="360" height="150" rx="8" fill="#fff" stroke="#7b61ff" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="780" y="550" width="360" height="28" rx="8" fill="#7b61ff"/>
+  <rect x="780" y="564" width="360" height="14" fill="#7b61ff"/>
+  <text x="960" y="569" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">ML Models - 3 Models</text>
+  <text x="800" y="600" font-size="10" fill="#444">banc_of_cal_churn_model/v1</text>
+  <text x="800" y="620" font-size="10" fill="#444">banc_of_cal_credit_risk_model/v1</text>
+  <text x="800" y="640" font-size="10" fill="#444">banc_of_cal_ltv_model/v1</text>
+  <text x="800" y="670" font-size="10" fill="#7b61ff">Snowflake Model Registry</text>
+  <text x="800" y="688" font-size="10" fill="#7b61ff">GradientBoosting | Snowpark ML</text>
+  <!-- Footer -->
+  <rect x="0" y="890" width="1200" height="30" fill="#f8f8f8"/>
+  <text x="600" y="910" text-anchor="middle" font-size="11" fill="#888">Banc of California Intelligence Agent | Powered by Snowflake Cortex</text>
+</svg>

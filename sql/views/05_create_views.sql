@@ -1,0 +1,439 @@
+-- ============================================================================
+-- BANC OF CALIFORNIA INTELLIGENCE AGENT
+-- Analytical Views Creation Script
+-- ============================================================================
+-- This script creates analytical views in the ANALYTICS schema that provide
+-- enriched, joined perspectives on the raw data for reporting and AI agent use.
+-- ============================================================================
+
+USE WAREHOUSE BANC_OF_CAL_WH;
+USE DATABASE BANC_OF_CAL_DB;
+USE SCHEMA ANALYTICS;
+
+-- ============================================================================
+-- 1. CUSTOMER_360
+-- Complete customer profile with all relationships
+-- ============================================================================
+CREATE OR REPLACE VIEW CUSTOMER_360 AS
+SELECT
+    c.CUSTOMER_ID,
+    c.FIRST_NAME,
+    c.LAST_NAME,
+    c.EMAIL,
+    c.PHONE,
+    c.DATE_OF_BIRTH,
+    c.SSN_LAST_FOUR,
+    c.ADDRESS,
+    c.CITY,
+    c.STATE,
+    c.ZIP_CODE,
+    c.CUSTOMER_SINCE,
+    c.CUSTOMER_SEGMENT,
+    c.RELATIONSHIP_MANAGER,
+    -- Account Summary
+    acct.ACCOUNT_COUNT,
+    acct.TOTAL_BALANCE,
+    acct.ACCOUNT_TYPES,
+    -- Loan Summary
+    ln.LOAN_COUNT,
+    ln.TOTAL_LOAN_BALANCE,
+    ln.TOTAL_MONTHLY_PAYMENT,
+    -- Transaction Summary (Last 90 Days)
+    txn.TRANSACTION_COUNT_90D,
+    txn.TOTAL_DEBITS_90D,
+    txn.TOTAL_CREDITS_90D,
+    txn.AVG_TRANSACTION_AMOUNT_90D,
+    -- Compliance Summary
+    comp.COMPLIANCE_EVENT_COUNT,
+    comp.OPEN_COMPLIANCE_ISSUES,
+    -- Support Summary
+    sup.SUPPORT_CASE_COUNT,
+    sup.OPEN_SUPPORT_CASES
+FROM BANC_OF_CAL_DB.RAW.CUSTOMERS c
+LEFT JOIN (
+    SELECT
+        CUSTOMER_ID,
+        COUNT(*) AS ACCOUNT_COUNT,
+        SUM(BALANCE) AS TOTAL_BALANCE,
+        LISTAGG(DISTINCT ACCOUNT_TYPE, ', ') AS ACCOUNT_TYPES
+    FROM BANC_OF_CAL_DB.RAW.ACCOUNTS
+    GROUP BY CUSTOMER_ID
+) acct ON c.CUSTOMER_ID = acct.CUSTOMER_ID
+LEFT JOIN (
+    SELECT
+        CUSTOMER_ID,
+        COUNT(*) AS LOAN_COUNT,
+        SUM(LOAN_BALANCE) AS TOTAL_LOAN_BALANCE,
+        SUM(MONTHLY_PAYMENT) AS TOTAL_MONTHLY_PAYMENT
+    FROM BANC_OF_CAL_DB.RAW.LOANS
+    GROUP BY CUSTOMER_ID
+) ln ON c.CUSTOMER_ID = ln.CUSTOMER_ID
+LEFT JOIN (
+    SELECT
+        a.CUSTOMER_ID,
+        COUNT(*) AS TRANSACTION_COUNT_90D,
+        SUM(CASE WHEN t.TRANSACTION_TYPE IN ('DEBIT', 'WITHDRAWAL', 'PAYMENT') THEN t.AMOUNT ELSE 0 END) AS TOTAL_DEBITS_90D,
+        SUM(CASE WHEN t.TRANSACTION_TYPE IN ('CREDIT', 'DEPOSIT') THEN t.AMOUNT ELSE 0 END) AS TOTAL_CREDITS_90D,
+        AVG(t.AMOUNT) AS AVG_TRANSACTION_AMOUNT_90D
+    FROM BANC_OF_CAL_DB.RAW.TRANSACTIONS t
+    JOIN BANC_OF_CAL_DB.RAW.ACCOUNTS a ON t.ACCOUNT_ID = a.ACCOUNT_ID
+    WHERE t.TRANSACTION_DATE >= DATEADD(DAY, -90, CURRENT_DATE())
+    GROUP BY a.CUSTOMER_ID
+) txn ON c.CUSTOMER_ID = txn.CUSTOMER_ID
+LEFT JOIN (
+    SELECT
+        CUSTOMER_ID,
+        COUNT(*) AS COMPLIANCE_EVENT_COUNT,
+        SUM(CASE WHEN STATUS IN ('OPEN', 'UNDER_REVIEW', 'PENDING') THEN 1 ELSE 0 END) AS OPEN_COMPLIANCE_ISSUES
+    FROM BANC_OF_CAL_DB.RAW.COMPLIANCE_EVENTS
+    GROUP BY CUSTOMER_ID
+) comp ON c.CUSTOMER_ID = comp.CUSTOMER_ID
+LEFT JOIN (
+    SELECT
+        CUSTOMER_ID,
+        COUNT(*) AS SUPPORT_CASE_COUNT,
+        SUM(CASE WHEN STATUS IN ('OPEN', 'IN_PROGRESS', 'PENDING') THEN 1 ELSE 0 END) AS OPEN_SUPPORT_CASES
+    FROM BANC_OF_CAL_DB.RAW.SUPPORT_CASES
+    GROUP BY CUSTOMER_ID
+) sup ON c.CUSTOMER_ID = sup.CUSTOMER_ID;
+
+-- ============================================================================
+-- 2. LOAN_PORTFOLIO_ANALYSIS
+-- Loan metrics with risk classification
+-- ============================================================================
+CREATE OR REPLACE VIEW LOAN_PORTFOLIO_ANALYSIS AS
+SELECT
+    l.LOAN_ID,
+    l.CUSTOMER_ID,
+    c.FIRST_NAME,
+    c.LAST_NAME,
+    c.CUSTOMER_SEGMENT,
+    l.LOAN_TYPE,
+    l.LOAN_AMOUNT,
+    l.LOAN_BALANCE,
+    l.INTEREST_RATE,
+    l.TERM_MONTHS,
+    l.MONTHLY_PAYMENT,
+    l.ORIGINATION_DATE,
+    l.MATURITY_DATE,
+    l.LOAN_STATUS,
+    l.COLLATERAL_TYPE,
+    l.COLLATERAL_VALUE,
+    l.CREDIT_SCORE_AT_ORIGINATION,
+    l.DEBT_TO_INCOME_RATIO,
+    l.DAYS_PAST_DUE,
+    -- Calculated Metrics
+    ROUND((l.LOAN_AMOUNT - l.LOAN_BALANCE) / NULLIF(l.LOAN_AMOUNT, 0) * 100, 2) AS PERCENT_PAID,
+    ROUND(l.LOAN_BALANCE / NULLIF(l.COLLATERAL_VALUE, 0) * 100, 2) AS LOAN_TO_VALUE_RATIO,
+    DATEDIFF(MONTH, CURRENT_DATE(), l.MATURITY_DATE) AS MONTHS_TO_MATURITY,
+    -- Risk Classification
+    CASE
+        WHEN l.DAYS_PAST_DUE > 90 THEN 'HIGH'
+        WHEN l.DAYS_PAST_DUE > 30 THEN 'MEDIUM'
+        WHEN l.DEBT_TO_INCOME_RATIO > 0.43 THEN 'MEDIUM'
+        WHEN l.LOAN_BALANCE / NULLIF(l.COLLATERAL_VALUE, 0) > 0.95 THEN 'MEDIUM'
+        ELSE 'LOW'
+    END AS RISK_CLASSIFICATION,
+    -- Branch Info
+    l.BRANCH_ID,
+    b.BRANCH_NAME,
+    b.REGION
+FROM BANC_OF_CAL_DB.RAW.LOANS l
+JOIN BANC_OF_CAL_DB.RAW.CUSTOMERS c ON l.CUSTOMER_ID = c.CUSTOMER_ID
+LEFT JOIN BANC_OF_CAL_DB.RAW.BRANCHES b ON l.BRANCH_ID = b.BRANCH_ID;
+
+-- ============================================================================
+-- 3. COMPLIANCE_DASHBOARD
+-- Compliance events with action priority
+-- ============================================================================
+CREATE OR REPLACE VIEW COMPLIANCE_DASHBOARD AS
+SELECT
+    ce.EVENT_ID,
+    ce.CUSTOMER_ID,
+    c.FIRST_NAME,
+    c.LAST_NAME,
+    c.CUSTOMER_SEGMENT,
+    ce.EVENT_TYPE,
+    ce.EVENT_DATE,
+    ce.DESCRIPTION,
+    ce.STATUS,
+    ce.SEVERITY,
+    ce.ASSIGNED_TO,
+    ce.RESOLUTION_DATE,
+    ce.RESOLUTION_NOTES,
+    ce.REGULATORY_BODY,
+    ce.FILING_DEADLINE,
+    -- Action Priority
+    CASE
+        WHEN ce.STATUS IN ('OPEN', 'UNDER_REVIEW') AND ce.SEVERITY = 'CRITICAL' THEN 'IMMEDIATE'
+        WHEN ce.STATUS IN ('OPEN', 'UNDER_REVIEW') AND ce.SEVERITY = 'HIGH' THEN 'URGENT'
+        WHEN ce.STATUS IN ('OPEN', 'PENDING') AND ce.FILING_DEADLINE <= DATEADD(DAY, 7, CURRENT_DATE()) THEN 'URGENT'
+        WHEN ce.STATUS IN ('OPEN', 'UNDER_REVIEW') AND ce.SEVERITY = 'MEDIUM' THEN 'STANDARD'
+        WHEN ce.STATUS IN ('OPEN', 'PENDING') THEN 'MONITOR'
+        ELSE 'RESOLVED'
+    END AS ACTION_PRIORITY,
+    -- Days Open
+    CASE
+        WHEN ce.RESOLUTION_DATE IS NOT NULL THEN DATEDIFF(DAY, ce.EVENT_DATE, ce.RESOLUTION_DATE)
+        ELSE DATEDIFF(DAY, ce.EVENT_DATE, CURRENT_DATE())
+    END AS DAYS_OPEN,
+    -- Days Until Deadline
+    CASE
+        WHEN ce.FILING_DEADLINE IS NOT NULL THEN DATEDIFF(DAY, CURRENT_DATE(), ce.FILING_DEADLINE)
+        ELSE NULL
+    END AS DAYS_UNTIL_DEADLINE,
+    -- Branch Info
+    b.BRANCH_NAME,
+    b.REGION
+FROM BANC_OF_CAL_DB.RAW.COMPLIANCE_EVENTS ce
+JOIN BANC_OF_CAL_DB.RAW.CUSTOMERS c ON ce.CUSTOMER_ID = c.CUSTOMER_ID
+LEFT JOIN BANC_OF_CAL_DB.RAW.ACCOUNTS a ON ce.CUSTOMER_ID = a.CUSTOMER_ID
+LEFT JOIN BANC_OF_CAL_DB.RAW.BRANCHES b ON a.BRANCH_ID = b.BRANCH_ID;
+
+-- ============================================================================
+-- 4. TRANSACTION_ANALYTICS
+-- Transaction metrics with flow direction
+-- ============================================================================
+CREATE OR REPLACE VIEW TRANSACTION_ANALYTICS AS
+SELECT
+    t.TRANSACTION_ID,
+    t.ACCOUNT_ID,
+    a.CUSTOMER_ID,
+    c.FIRST_NAME,
+    c.LAST_NAME,
+    a.ACCOUNT_TYPE,
+    t.TRANSACTION_DATE,
+    t.TRANSACTION_TYPE,
+    t.AMOUNT,
+    t.DESCRIPTION,
+    t.CHANNEL,
+    t.STATUS,
+    t.MERCHANT_NAME,
+    t.MERCHANT_CATEGORY,
+    -- Flow Direction
+    CASE
+        WHEN t.TRANSACTION_TYPE IN ('CREDIT', 'DEPOSIT', 'REFUND') THEN 'INFLOW'
+        WHEN t.TRANSACTION_TYPE IN ('DEBIT', 'WITHDRAWAL', 'PAYMENT', 'FEE') THEN 'OUTFLOW'
+        ELSE 'OTHER'
+    END AS FLOW_DIRECTION,
+    -- Amount Bucket
+    CASE
+        WHEN t.AMOUNT < 100 THEN 'MICRO'
+        WHEN t.AMOUNT < 1000 THEN 'SMALL'
+        WHEN t.AMOUNT < 10000 THEN 'MEDIUM'
+        WHEN t.AMOUNT < 100000 THEN 'LARGE'
+        ELSE 'VERY_LARGE'
+    END AS AMOUNT_BUCKET,
+    -- Time Dimensions
+    DAYNAME(t.TRANSACTION_DATE) AS DAY_OF_WEEK,
+    HOUR(t.TRANSACTION_DATE) AS HOUR_OF_DAY,
+    DATE_TRUNC('MONTH', t.TRANSACTION_DATE) AS TRANSACTION_MONTH,
+    -- Branch Info
+    a.BRANCH_ID,
+    b.BRANCH_NAME,
+    b.REGION
+FROM BANC_OF_CAL_DB.RAW.TRANSACTIONS t
+JOIN BANC_OF_CAL_DB.RAW.ACCOUNTS a ON t.ACCOUNT_ID = a.ACCOUNT_ID
+JOIN BANC_OF_CAL_DB.RAW.CUSTOMERS c ON a.CUSTOMER_ID = c.CUSTOMER_ID
+LEFT JOIN BANC_OF_CAL_DB.RAW.BRANCHES b ON a.BRANCH_ID = b.BRANCH_ID;
+
+-- ============================================================================
+-- 5. BRANCH_PERFORMANCE
+-- Branch-level KPIs
+-- ============================================================================
+CREATE OR REPLACE VIEW BRANCH_PERFORMANCE AS
+SELECT
+    b.BRANCH_ID,
+    b.BRANCH_NAME,
+    b.REGION,
+    b.ADDRESS,
+    b.CITY,
+    b.STATE,
+    b.BRANCH_MANAGER,
+    b.OPEN_DATE,
+    -- Customer Metrics
+    cust.TOTAL_CUSTOMERS,
+    cust.NEW_CUSTOMERS_90D,
+    -- Account Metrics
+    acct.TOTAL_ACCOUNTS,
+    acct.TOTAL_DEPOSITS,
+    acct.AVG_ACCOUNT_BALANCE,
+    -- Loan Metrics
+    ln.TOTAL_LOANS,
+    ln.TOTAL_LOAN_VOLUME,
+    ln.AVG_LOAN_AMOUNT,
+    ln.DELINQUENT_LOANS,
+    ln.DELINQUENCY_RATE,
+    -- Transaction Metrics (Last 90 Days)
+    txn.TRANSACTION_COUNT_90D,
+    txn.TRANSACTION_VOLUME_90D,
+    -- Support Metrics
+    sup.OPEN_CASES,
+    sup.AVG_RESOLUTION_DAYS
+FROM BANC_OF_CAL_DB.RAW.BRANCHES b
+LEFT JOIN (
+    SELECT
+        a.BRANCH_ID,
+        COUNT(DISTINCT a.CUSTOMER_ID) AS TOTAL_CUSTOMERS,
+        COUNT(DISTINCT CASE WHEN c.CUSTOMER_SINCE >= DATEADD(DAY, -90, CURRENT_DATE()) THEN c.CUSTOMER_ID END) AS NEW_CUSTOMERS_90D
+    FROM BANC_OF_CAL_DB.RAW.ACCOUNTS a
+    JOIN BANC_OF_CAL_DB.RAW.CUSTOMERS c ON a.CUSTOMER_ID = c.CUSTOMER_ID
+    GROUP BY a.BRANCH_ID
+) cust ON b.BRANCH_ID = cust.BRANCH_ID
+LEFT JOIN (
+    SELECT
+        BRANCH_ID,
+        COUNT(*) AS TOTAL_ACCOUNTS,
+        SUM(BALANCE) AS TOTAL_DEPOSITS,
+        AVG(BALANCE) AS AVG_ACCOUNT_BALANCE
+    FROM BANC_OF_CAL_DB.RAW.ACCOUNTS
+    GROUP BY BRANCH_ID
+) acct ON b.BRANCH_ID = acct.BRANCH_ID
+LEFT JOIN (
+    SELECT
+        BRANCH_ID,
+        COUNT(*) AS TOTAL_LOANS,
+        SUM(LOAN_AMOUNT) AS TOTAL_LOAN_VOLUME,
+        AVG(LOAN_AMOUNT) AS AVG_LOAN_AMOUNT,
+        SUM(CASE WHEN DAYS_PAST_DUE > 30 THEN 1 ELSE 0 END) AS DELINQUENT_LOANS,
+        ROUND(SUM(CASE WHEN DAYS_PAST_DUE > 30 THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) * 100, 2) AS DELINQUENCY_RATE
+    FROM BANC_OF_CAL_DB.RAW.LOANS
+    GROUP BY BRANCH_ID
+) ln ON b.BRANCH_ID = ln.BRANCH_ID
+LEFT JOIN (
+    SELECT
+        a.BRANCH_ID,
+        COUNT(*) AS TRANSACTION_COUNT_90D,
+        SUM(t.AMOUNT) AS TRANSACTION_VOLUME_90D
+    FROM BANC_OF_CAL_DB.RAW.TRANSACTIONS t
+    JOIN BANC_OF_CAL_DB.RAW.ACCOUNTS a ON t.ACCOUNT_ID = a.ACCOUNT_ID
+    WHERE t.TRANSACTION_DATE >= DATEADD(DAY, -90, CURRENT_DATE())
+    GROUP BY a.BRANCH_ID
+) txn ON b.BRANCH_ID = txn.BRANCH_ID
+LEFT JOIN (
+    SELECT
+        a.BRANCH_ID,
+        SUM(CASE WHEN sc.STATUS IN ('OPEN', 'IN_PROGRESS', 'PENDING') THEN 1 ELSE 0 END) AS OPEN_CASES,
+        AVG(CASE WHEN sc.RESOLVED_DATE IS NOT NULL THEN DATEDIFF(DAY, sc.CREATED_DATE, sc.RESOLVED_DATE) END) AS AVG_RESOLUTION_DAYS
+    FROM BANC_OF_CAL_DB.RAW.SUPPORT_CASES sc
+    JOIN BANC_OF_CAL_DB.RAW.ACCOUNTS a ON sc.CUSTOMER_ID = a.CUSTOMER_ID
+    GROUP BY a.BRANCH_ID
+) sup ON b.BRANCH_ID = sup.BRANCH_ID;
+
+-- ============================================================================
+-- 6. RISK_OVERVIEW
+-- Risk assessments with review status
+-- ============================================================================
+CREATE OR REPLACE VIEW RISK_OVERVIEW AS
+SELECT
+    r.ASSESSMENT_ID,
+    r.CUSTOMER_ID,
+    c.FIRST_NAME,
+    c.LAST_NAME,
+    c.CUSTOMER_SEGMENT,
+    r.ASSESSMENT_DATE,
+    r.RISK_CATEGORY,
+    r.RISK_SCORE,
+    r.RISK_RATING,
+    r.RISK_FACTORS,
+    r.ASSESSED_BY,
+    r.REVIEW_DATE,
+    r.NEXT_REVIEW_DATE,
+    r.STATUS,
+    r.NOTES,
+    -- Review Status
+    CASE
+        WHEN r.NEXT_REVIEW_DATE < CURRENT_DATE() THEN 'OVERDUE'
+        WHEN r.NEXT_REVIEW_DATE <= DATEADD(DAY, 30, CURRENT_DATE()) THEN 'DUE_SOON'
+        ELSE 'CURRENT'
+    END AS REVIEW_STATUS,
+    -- Days Until Review
+    DATEDIFF(DAY, CURRENT_DATE(), r.NEXT_REVIEW_DATE) AS DAYS_UNTIL_REVIEW,
+    -- Customer Account Summary
+    acct.TOTAL_BALANCE,
+    acct.ACCOUNT_COUNT,
+    -- Loan Exposure
+    ln.TOTAL_LOAN_BALANCE,
+    ln.MAX_DAYS_PAST_DUE
+FROM BANC_OF_CAL_DB.RAW.RISK_ASSESSMENTS r
+JOIN BANC_OF_CAL_DB.RAW.CUSTOMERS c ON r.CUSTOMER_ID = c.CUSTOMER_ID
+LEFT JOIN (
+    SELECT
+        CUSTOMER_ID,
+        SUM(BALANCE) AS TOTAL_BALANCE,
+        COUNT(*) AS ACCOUNT_COUNT
+    FROM BANC_OF_CAL_DB.RAW.ACCOUNTS
+    GROUP BY CUSTOMER_ID
+) acct ON r.CUSTOMER_ID = acct.CUSTOMER_ID
+LEFT JOIN (
+    SELECT
+        CUSTOMER_ID,
+        SUM(LOAN_BALANCE) AS TOTAL_LOAN_BALANCE,
+        MAX(DAYS_PAST_DUE) AS MAX_DAYS_PAST_DUE
+    FROM BANC_OF_CAL_DB.RAW.LOANS
+    GROUP BY CUSTOMER_ID
+) ln ON r.CUSTOMER_ID = ln.CUSTOMER_ID;
+
+-- ============================================================================
+-- 7. SUPPORT_ANALYTICS
+-- Support case metrics with resolution times
+-- ============================================================================
+CREATE OR REPLACE VIEW SUPPORT_ANALYTICS AS
+SELECT
+    sc.CASE_ID,
+    sc.CUSTOMER_ID,
+    c.FIRST_NAME,
+    c.LAST_NAME,
+    c.CUSTOMER_SEGMENT,
+    sc.CASE_TYPE,
+    sc.SUBJECT,
+    sc.DESCRIPTION,
+    sc.PRIORITY,
+    sc.STATUS,
+    sc.CHANNEL,
+    sc.ASSIGNED_TO,
+    sc.CREATED_DATE,
+    sc.UPDATED_DATE,
+    sc.RESOLVED_DATE,
+    sc.SATISFACTION_SCORE,
+    -- Resolution Metrics
+    CASE
+        WHEN sc.RESOLVED_DATE IS NOT NULL THEN DATEDIFF(DAY, sc.CREATED_DATE, sc.RESOLVED_DATE)
+        ELSE DATEDIFF(DAY, sc.CREATED_DATE, CURRENT_DATE())
+    END AS DAYS_TO_RESOLVE,
+    CASE
+        WHEN sc.RESOLVED_DATE IS NOT NULL THEN DATEDIFF(HOUR, sc.CREATED_DATE, sc.RESOLVED_DATE)
+        ELSE DATEDIFF(HOUR, sc.CREATED_DATE, CURRENT_TIMESTAMP())
+    END AS HOURS_TO_RESOLVE,
+    -- SLA Status
+    CASE
+        WHEN sc.STATUS IN ('RESOLVED', 'CLOSED') THEN 'COMPLETED'
+        WHEN sc.PRIORITY = 'CRITICAL' AND DATEDIFF(HOUR, sc.CREATED_DATE, CURRENT_TIMESTAMP()) > 4 THEN 'SLA_BREACH'
+        WHEN sc.PRIORITY = 'HIGH' AND DATEDIFF(HOUR, sc.CREATED_DATE, CURRENT_TIMESTAMP()) > 24 THEN 'SLA_BREACH'
+        WHEN sc.PRIORITY = 'MEDIUM' AND DATEDIFF(DAY, sc.CREATED_DATE, CURRENT_DATE()) > 3 THEN 'SLA_BREACH'
+        WHEN sc.PRIORITY = 'LOW' AND DATEDIFF(DAY, sc.CREATED_DATE, CURRENT_DATE()) > 7 THEN 'SLA_BREACH'
+        ELSE 'WITHIN_SLA'
+    END AS SLA_STATUS,
+    -- Customer Context
+    acct.TOTAL_BALANCE AS CUSTOMER_TOTAL_BALANCE,
+    acct.ACCOUNT_COUNT AS CUSTOMER_ACCOUNT_COUNT,
+    -- Branch Info
+    b.BRANCH_NAME,
+    b.REGION
+FROM BANC_OF_CAL_DB.RAW.SUPPORT_CASES sc
+JOIN BANC_OF_CAL_DB.RAW.CUSTOMERS c ON sc.CUSTOMER_ID = c.CUSTOMER_ID
+LEFT JOIN (
+    SELECT
+        CUSTOMER_ID,
+        SUM(BALANCE) AS TOTAL_BALANCE,
+        COUNT(*) AS ACCOUNT_COUNT,
+        MIN(BRANCH_ID) AS BRANCH_ID
+    FROM BANC_OF_CAL_DB.RAW.ACCOUNTS
+    GROUP BY CUSTOMER_ID
+) acct ON sc.CUSTOMER_ID = acct.CUSTOMER_ID
+LEFT JOIN BANC_OF_CAL_DB.RAW.BRANCHES b ON acct.BRANCH_ID = b.BRANCH_ID;
+
+-- ============================================================================
+-- Verification
+-- ============================================================================
+SHOW VIEWS IN SCHEMA BANC_OF_CAL_DB.ANALYTICS;

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="shadow">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="650" fill="#ffffff"/>
+  <!-- Title -->
+  <text x="600" y="35" text-anchor="middle" font-size="20" font-weight="bold" fill="#333">Banc of California ML Pipeline</text>
+  <text x="600" y="57" text-anchor="middle" font-size="13" fill="#666">Snowflake Model Registry | GradientBoosting</text>
+  <!-- Column Headers -->
+  <text x="145" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#29b5e8">Data Sources</text>
+  <text x="380" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#00a843">Feature Engineering</text>
+  <text x="650" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#7b61ff">Model Training</text>
+  <text x="960" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8530e">Model Registry</text>
+  <!-- Pipeline 1: Churn Prediction -->
+  <rect x="40" y="115" width="1120" height="155" rx="8" fill="#fafafa" stroke="#ddd"/>
+  <text x="60" y="135" font-size="11" font-weight="bold" fill="#e8530e">Pipeline 1: Customer Churn Prediction</text>
+  <!-- Data -->
+  <rect x="60" y="150" width="180" height="100" rx="6" fill="#f0f9ff" stroke="#29b5e8" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="150" y="175" text-anchor="middle" font-size="11" font-weight="bold" fill="#29b5e8">Source Tables</text>
+  <text x="80" y="197" font-size="10" fill="#444">CUSTOMERS</text>
+  <text x="80" y="214" font-size="10" fill="#444">ACCOUNTS</text>
+  <text x="80" y="231" font-size="10" fill="#444">TRANSACTIONS</text>
+  <!-- Arrow -->
+  <line x1="240" y1="200" x2="278" y2="200" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Features -->
+  <rect x="285" y="150" width="195" height="100" rx="6" fill="#f0fff5" stroke="#00a843" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="382" y="175" text-anchor="middle" font-size="11" font-weight="bold" fill="#00a843">Feature Engineering</text>
+  <text x="305" y="197" font-size="10" fill="#444">18 Features extracted</text>
+  <text x="305" y="214" font-size="10" fill="#444">Tenure, balance, txn freq,</text>
+  <text x="305" y="231" font-size="10" fill="#444">product count, avg balance...</text>
+  <!-- Arrow -->
+  <line x1="480" y1="200" x2="518" y2="200" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Model -->
+  <rect x="525" y="150" width="250" height="100" rx="6" fill="#f8f5ff" stroke="#7b61ff" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="650" y="175" text-anchor="middle" font-size="11" font-weight="bold" fill="#7b61ff">GradientBoostingClassifier</text>
+  <text x="545" y="197" font-size="10" fill="#444">n_estimators: 100</text>
+  <text x="545" y="214" font-size="10" fill="#444">max_depth: 5, lr: 0.1</text>
+  <text x="545" y="231" font-size="10" fill="#444">Target: is_churned (binary)</text>
+  <!-- Arrow -->
+  <line x1="775" y1="200" x2="813" y2="200" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Registry -->
+  <rect x="820" y="150" width="320" height="100" rx="6" fill="#fff8f5" stroke="#e8530e" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="980" y="175" text-anchor="middle" font-size="11" font-weight="bold" fill="#e8530e">Snowflake Model Registry</text>
+  <text x="840" y="197" font-size="10" fill="#444">banc_of_cal_churn_model</text>
+  <text x="840" y="214" font-size="10" fill="#444">Version: v1</text>
+  <text x="840" y="231" font-size="10" fill="#444">Method: predict, predict_proba</text>
+  <!-- Pipeline 2: Credit Risk -->
+  <rect x="40" y="285" width="1120" height="155" rx="8" fill="#fafafa" stroke="#ddd"/>
+  <text x="60" y="305" font-size="11" font-weight="bold" fill="#e8530e">Pipeline 2: Credit Risk Assessment</text>
+  <!-- Data -->
+  <rect x="60" y="320" width="180" height="100" rx="6" fill="#f0f9ff" stroke="#29b5e8" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="150" y="345" text-anchor="middle" font-size="11" font-weight="bold" fill="#29b5e8">Source Tables</text>
+  <text x="80" y="367" font-size="10" fill="#444">LOANS</text>
+  <text x="80" y="384" font-size="10" fill="#444">CUSTOMERS</text>
+  <text x="80" y="401" font-size="10" fill="#444">LOAN_PAYMENTS</text>
+  <!-- Arrow -->
+  <line x1="240" y1="370" x2="278" y2="370" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Features -->
+  <rect x="285" y="320" width="195" height="100" rx="6" fill="#f0fff5" stroke="#00a843" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="382" y="345" text-anchor="middle" font-size="11" font-weight="bold" fill="#00a843">Feature Engineering</text>
+  <text x="305" y="367" font-size="10" fill="#444">16 Features extracted</text>
+  <text x="305" y="384" font-size="10" fill="#444">DTI ratio, credit score,</text>
+  <text x="305" y="401" font-size="10" fill="#444">payment history, LTV...</text>
+  <!-- Arrow -->
+  <line x1="480" y1="370" x2="518" y2="370" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Model -->
+  <rect x="525" y="320" width="250" height="100" rx="6" fill="#f8f5ff" stroke="#7b61ff" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="650" y="345" text-anchor="middle" font-size="11" font-weight="bold" fill="#7b61ff">GradientBoostingClassifier</text>
+  <text x="545" y="367" font-size="10" fill="#444">n_estimators: 150</text>
+  <text x="545" y="384" font-size="10" fill="#444">max_depth: 6, lr: 0.05</text>
+  <text x="545" y="401" font-size="10" fill="#444">Target: is_default (binary)</text>
+  <!-- Arrow -->
+  <line x1="775" y1="370" x2="813" y2="370" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Registry -->
+  <rect x="820" y="320" width="320" height="100" rx="6" fill="#fff8f5" stroke="#e8530e" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="980" y="345" text-anchor="middle" font-size="11" font-weight="bold" fill="#e8530e">Snowflake Model Registry</text>
+  <text x="840" y="367" font-size="10" fill="#444">banc_of_cal_credit_risk_model</text>
+  <text x="840" y="384" font-size="10" fill="#444">Version: v1</text>
+  <text x="840" y="401" font-size="10" fill="#444">Method: predict, predict_proba</text>
+  <!-- Pipeline 3: Customer LTV -->
+  <rect x="40" y="455" width="1120" height="155" rx="8" fill="#fafafa" stroke="#ddd"/>
+  <text x="60" y="475" font-size="11" font-weight="bold" fill="#e8530e">Pipeline 3: Customer Lifetime Value</text>
+  <!-- Data -->
+  <rect x="60" y="490" width="180" height="100" rx="6" fill="#f0f9ff" stroke="#29b5e8" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="150" y="515" text-anchor="middle" font-size="11" font-weight="bold" fill="#29b5e8">Source Tables</text>
+  <text x="80" y="537" font-size="10" fill="#444">CUSTOMERS</text>
+  <text x="80" y="554" font-size="10" fill="#444">ACCOUNTS</text>
+  <text x="80" y="571" font-size="10" fill="#444">LOANS</text>
+  <!-- Arrow -->
+  <line x1="240" y1="540" x2="278" y2="540" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Features -->
+  <rect x="285" y="490" width="195" height="100" rx="6" fill="#f0fff5" stroke="#00a843" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="382" y="515" text-anchor="middle" font-size="11" font-weight="bold" fill="#00a843">Feature Engineering</text>
+  <text x="305" y="537" font-size="10" fill="#444">15 Features extracted</text>
+  <text x="305" y="554" font-size="10" fill="#444">Tenure, total balance,</text>
+  <text x="305" y="571" font-size="10" fill="#444">product diversity, income...</text>
+  <!-- Arrow -->
+  <line x1="480" y1="540" x2="518" y2="540" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Model -->
+  <rect x="525" y="490" width="250" height="100" rx="6" fill="#f8f5ff" stroke="#7b61ff" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="650" y="515" text-anchor="middle" font-size="11" font-weight="bold" fill="#7b61ff">GradientBoostingRegressor</text>
+  <text x="545" y="537" font-size="10" fill="#444">n_estimators: 200</text>
+  <text x="545" y="554" font-size="10" fill="#444">max_depth: 5, lr: 0.05</text>
+  <text x="545" y="571" font-size="10" fill="#444">Target: lifetime_value ($)</text>
+  <!-- Arrow -->
+  <line x1="775" y1="540" x2="813" y2="540" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Registry -->
+  <rect x="820" y="490" width="320" height="100" rx="6" fill="#fff8f5" stroke="#e8530e" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="980" y="515" text-anchor="middle" font-size="11" font-weight="bold" fill="#e8530e">Snowflake Model Registry</text>
+  <text x="840" y="537" font-size="10" fill="#444">banc_of_cal_ltv_model</text>
+  <text x="840" y="554" font-size="10" fill="#444">Version: v1</text>
+  <text x="840" y="571" font-size="10" fill="#444">Method: predict (continuous)</text>
+  <!-- Footer -->
+  <rect x="0" y="620" width="1200" height="30" fill="#f8f8f8"/>
+  <text x="600" y="640" text-anchor="middle" font-size="11" fill="#888">Banc of California Intelligence Agent | ML Pipeline | Snowflake Model Registry + Snowpark ML</text>
+</svg>

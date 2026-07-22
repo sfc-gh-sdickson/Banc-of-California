@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="shadow">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="#ffffff"/>
+  <!-- Title -->
+  <text x="600" y="35" text-anchor="middle" font-size="20" font-weight="bold" fill="#333">Banc of California Intelligence Agent - Deployment Flow</text>
+  <text x="600" y="57" text-anchor="middle" font-size="13" fill="#666">Execute scripts in order (01-10)</text>
+  <!-- Phase Labels -->
+  <rect x="40" y="85" width="240" height="24" rx="4" fill="#29b5e8" opacity="0.15"/>
+  <text x="160" y="101" text-anchor="middle" font-size="11" font-weight="bold" fill="#29b5e8">INFRASTRUCTURE</text>
+  <rect x="300" y="85" width="340" height="24" rx="4" fill="#00a843" opacity="0.15"/>
+  <text x="470" y="101" text-anchor="middle" font-size="11" font-weight="bold" fill="#00a843">DATA</text>
+  <rect x="660" y="85" width="340" height="24" rx="4" fill="#7b61ff" opacity="0.15"/>
+  <text x="830" y="101" text-anchor="middle" font-size="11" font-weight="bold" fill="#7b61ff">INTELLIGENCE</text>
+  <rect x="1020" y="85" width="140" height="24" rx="4" fill="#e8530e" opacity="0.15"/>
+  <text x="1090" y="101" text-anchor="middle" font-size="11" font-weight="bold" fill="#e8530e">AGENT</text>
+  <!-- Row 1: Steps 01-05 -->
+  <!-- Step 01 -->
+  <rect x="50" y="130" width="190" height="90" rx="8" fill="#29b5e8" filter="url(#shadow)"/>
+  <text x="145" y="157" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff" opacity="0.3">01</text>
+  <text x="145" y="178" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">Database &amp; Schema</text>
+  <text x="145" y="196" text-anchor="middle" font-size="10" fill="#fff">BANC_OF_CAL_DB</text>
+  <text x="145" y="210" text-anchor="middle" font-size="10" fill="#fff">RAW, ANALYTICS, ML schemas</text>
+  <!-- Arrow 01->02 -->
+  <line x1="240" y1="175" x2="268" y2="175" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Step 02 -->
+  <rect x="275" y="130" width="190" height="90" rx="8" fill="#29b5e8" filter="url(#shadow)"/>
+  <text x="370" y="157" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff" opacity="0.3">02</text>
+  <text x="370" y="178" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">Create Tables</text>
+  <text x="370" y="196" text-anchor="middle" font-size="10" fill="#fff">10 RAW tables</text>
+  <text x="370" y="210" text-anchor="middle" font-size="10" fill="#fff">Customers, Accounts, Loans...</text>
+  <!-- Arrow 02->03 -->
+  <line x1="465" y1="175" x2="493" y2="175" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Step 03 -->
+  <rect x="500" y="130" width="190" height="90" rx="8" fill="#7b61ff" filter="url(#shadow)"/>
+  <text x="595" y="157" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff" opacity="0.3">03</text>
+  <text x="595" y="178" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">FIBO Ontology</text>
+  <text x="595" y="196" text-anchor="middle" font-size="10" fill="#fff">5 Ontology tables</text>
+  <text x="595" y="210" text-anchor="middle" font-size="10" fill="#fff">2,500+ financial concepts</text>
+  <!-- Arrow 03->04 -->
+  <line x1="690" y1="175" x2="718" y2="175" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Step 04 -->
+  <rect x="725" y="130" width="190" height="90" rx="8" fill="#00a843" filter="url(#shadow)"/>
+  <text x="820" y="157" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff" opacity="0.3">04</text>
+  <text x="820" y="178" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">Synthetic Data</text>
+  <text x="820" y="196" text-anchor="middle" font-size="10" fill="#fff">Realistic banking data</text>
+  <text x="820" y="210" text-anchor="middle" font-size="10" fill="#fff">100K+ records</text>
+  <!-- Arrow 04->05 -->
+  <line x1="915" y1="175" x2="943" y2="175" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Step 05 -->
+  <rect x="950" y="130" width="190" height="90" rx="8" fill="#00a843" filter="url(#shadow)"/>
+  <text x="1045" y="157" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff" opacity="0.3">05</text>
+  <text x="1045" y="178" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">Views</text>
+  <text x="1045" y="196" text-anchor="middle" font-size="10" fill="#fff">7 ANALYTICS views</text>
+  <text x="1045" y="210" text-anchor="middle" font-size="10" fill="#fff">Customer 360, Loan Perf...</text>
+  <!-- Connector from Row 1 to Row 2 -->
+  <path d="M1045,220 L1045,260 L145,260 L145,290" fill="none" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Row 2: Steps 06-10 -->
+  <!-- Step 06 -->
+  <rect x="50" y="295" width="190" height="90" rx="8" fill="#7b61ff" filter="url(#shadow)"/>
+  <text x="145" y="322" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff" opacity="0.3">06</text>
+  <text x="145" y="343" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">Semantic View</text>
+  <text x="145" y="361" text-anchor="middle" font-size="10" fill="#fff">BANC_OF_CAL_SEMANTIC_VIEW</text>
+  <text x="145" y="375" text-anchor="middle" font-size="10" fill="#fff">Facts, Dimensions, Metrics</text>
+  <!-- Arrow 06->07 -->
+  <line x1="240" y1="340" x2="268" y2="340" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Step 07 -->
+  <rect x="275" y="295" width="190" height="90" rx="8" fill="#7b61ff" filter="url(#shadow)"/>
+  <text x="370" y="322" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff" opacity="0.3">07</text>
+  <text x="370" y="343" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">Cortex Search</text>
+  <text x="370" y="361" text-anchor="middle" font-size="10" fill="#fff">4 Search Services</text>
+  <text x="370" y="375" text-anchor="middle" font-size="10" fill="#fff">Regulatory, Compliance...</text>
+  <!-- Arrow 07->08 -->
+  <line x1="465" y1="340" x2="493" y2="340" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Step 08 -->
+  <rect x="500" y="295" width="190" height="90" rx="8" fill="#7b61ff" filter="url(#shadow)"/>
+  <text x="595" y="322" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff" opacity="0.3">08</text>
+  <text x="595" y="343" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">ML Models</text>
+  <text x="595" y="361" text-anchor="middle" font-size="10" fill="#fff">3 GradientBoosting models</text>
+  <text x="595" y="375" text-anchor="middle" font-size="10" fill="#fff">Churn, Credit Risk, LTV</text>
+  <!-- Arrow 08->09 -->
+  <line x1="690" y1="340" x2="718" y2="340" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Step 09 -->
+  <rect x="725" y="295" width="190" height="90" rx="8" fill="#e8530e" filter="url(#shadow)"/>
+  <text x="820" y="322" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff" opacity="0.3">09</text>
+  <text x="820" y="343" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">UDFs</text>
+  <text x="820" y="361" text-anchor="middle" font-size="10" fill="#fff">6 Custom Python UDFs</text>
+  <text x="820" y="375" text-anchor="middle" font-size="10" fill="#fff">Risk, Compliance, FIBO...</text>
+  <!-- Arrow 09->10 -->
+  <line x1="915" y1="340" x2="943" y2="340" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Step 10 -->
+  <rect x="950" y="295" width="190" height="90" rx="8" fill="#e8530e" filter="url(#shadow)"/>
+  <text x="1045" y="322" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff" opacity="0.3">10</text>
+  <text x="1045" y="343" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">Agent</text>
+  <text x="1045" y="361" text-anchor="middle" font-size="10" fill="#fff">BANC_OF_CAL_AGENT</text>
+  <text x="1045" y="375" text-anchor="middle" font-size="10" fill="#fff">Snowflake Intelligence</text>
+  <!-- Dependency Legend -->
+  <rect x="50" y="430" width="1100" height="220" rx="8" fill="#fafafa" stroke="#ddd"/>
+  <text x="600" y="455" text-anchor="middle" font-size="14" font-weight="bold" fill="#333">Script Dependencies &amp; Details</text>
+  <!-- Infrastructure phase -->
+  <rect x="80" y="475" width="240" height="28" rx="4" fill="#29b5e8" opacity="0.1" stroke="#29b5e8" stroke-width="1"/>
+  <text x="90" y="494" font-size="11" font-weight="bold" fill="#29b5e8">Infrastructure Phase</text>
+  <text x="80" y="520" font-size="10" fill="#444">01_setup_database.sql - Database, schemas, warehouses</text>
+  <text x="80" y="536" font-size="10" fill="#444">02_create_tables.sql - All RAW schema tables with DDL</text>
+  <!-- Data phase -->
+  <rect x="80" y="555" width="240" height="28" rx="4" fill="#00a843" opacity="0.1" stroke="#00a843" stroke-width="1"/>
+  <text x="90" y="574" font-size="11" font-weight="bold" fill="#00a843">Data Phase</text>
+  <text x="80" y="598" font-size="10" fill="#444">03_fibo_ontology.sql - FIBO ontology tables and data</text>
+  <text x="80" y="614" font-size="10" fill="#444">04_synthetic_data.sql - Realistic sample banking data</text>
+  <text x="80" y="630" font-size="10" fill="#444">05_create_views.sql - Analytics-ready views</text>
+  <!-- Intelligence phase -->
+  <rect x="600" y="475" width="240" height="28" rx="4" fill="#7b61ff" opacity="0.1" stroke="#7b61ff" stroke-width="1"/>
+  <text x="610" y="494" font-size="11" font-weight="bold" fill="#7b61ff">Intelligence Phase</text>
+  <text x="600" y="520" font-size="10" fill="#444">06_semantic_view.sql - Cortex Analyst semantic model</text>
+  <text x="600" y="536" font-size="10" fill="#444">07_cortex_search.sql - Search services for RAG</text>
+  <text x="600" y="552" font-size="10" fill="#444">08_ml_models.sql - Train &amp; register ML models</text>
+  <!-- Agent phase -->
+  <rect x="600" y="570" width="240" height="28" rx="4" fill="#e8530e" opacity="0.1" stroke="#e8530e" stroke-width="1"/>
+  <text x="610" y="589" font-size="11" font-weight="bold" fill="#e8530e">Agent Phase</text>
+  <text x="600" y="614" font-size="10" fill="#444">09_create_udfs.sql - Python UDF tools for the agent</text>
+  <text x="600" y="630" font-size="10" fill="#444">10_create_agent.sql - CREATE CORTEX AGENT</text>
+  <!-- Footer -->
+  <rect x="0" y="670" width="1200" height="30" fill="#f8f8f8"/>
+  <text x="600" y="690" text-anchor="middle" font-size="11" fill="#888">Banc of California Intelligence Agent | Deployment Pipeline | Powered by Snowflake Cortex</text>
+</svg>
